@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Locale, L } from '@/lib/data';
 
 type LocaleContextType = {
@@ -17,6 +17,10 @@ const LocaleContext = createContext<LocaleContextType>({
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>('es');
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const toggle = () => setLocale((l) => (l === 'es' ? 'en' : 'es'));
   const t = (text: L) => text[locale];

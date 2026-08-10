@@ -268,6 +268,7 @@ export const ui = {
       education: l("Educación", "Education"),
       course: l("Curso", "Course"),
     },
+    filter: l("Filtrar", "Filter"),
   },
   skills: {
     badge: l("04 / Habilidades", "04 / Skills"),
@@ -288,5 +289,6 @@ export const ui = {
   },
   footer: {
     builtWith: l("Construido con Next.js + Tailwind CSS", "Built with Next.js + Tailwind CSS"),
+    top: l("Inicio ↑", "Top ↑"),
   },
 };

@@ -4,12 +4,14 @@ import { motion, type Variants } from 'framer-motion';
 import { siteConfig, socialLinks, ui } from '@/lib/data';
 import { useLocale } from './LocaleProvider';
 
+const STAGGER_DELAYS = [0.05, 0.12, 0.2, 0.26, 0.34];
+
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 22 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] },
+    transition: { delay: STAGGER_DELAYS[i], duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] },
   }),
 };
 
@@ -19,9 +21,9 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex flex-col justify-center px-6 pt-24 pb-16 max-w-5xl mx-auto"
+      className="min-h-[100svh] flex flex-col px-6 pt-24 pb-10 max-w-5xl mx-auto"
     >
-      <div className="flex flex-col gap-6">
+      <div className="flex-1 flex flex-col gap-6 justify-center">
         {siteConfig.available && (
           <motion.div
             className="flex items-center gap-2 w-fit"
@@ -30,7 +32,7 @@ export function Hero() {
             transition={{ duration: 0.4 }}
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 animate-[acb-pulse_2.4s_ease-in-out_infinite]" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             <span className="text-sm text-zinc-500 dark:text-zinc-400">
@@ -41,7 +43,7 @@ export function Hero() {
 
         <motion.h1
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-none"
-          custom={1}
+          custom={0}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
@@ -51,7 +53,7 @@ export function Hero() {
 
         <motion.p
           className="text-xl sm:text-2xl md:text-3xl font-light text-zinc-500 dark:text-zinc-400 tracking-tight"
-          custom={2}
+          custom={1}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
@@ -61,7 +63,7 @@ export function Hero() {
 
         <motion.p
           className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed"
-          custom={3}
+          custom={2}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
@@ -71,7 +73,7 @@ export function Hero() {
 
         <motion.div
           className="flex flex-wrap items-center gap-3 pt-2"
-          custom={4}
+          custom={3}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
@@ -125,6 +127,22 @@ export function Hero() {
           ))}
         </motion.div>
       </div>
+
+      <motion.div
+        className="mt-auto pt-14 flex justify-center"
+        custom={4}
+        variants={fadeUp}
+        initial="hidden"
+        animate="visible"
+      >
+        <a
+          href="#timeline"
+          className="flex flex-col items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"
+        >
+          {t(ui.scroll)}
+          <span className="animate-[acb-float_2.6s_ease-in-out_infinite]" aria-hidden="true">↓</span>
+        </a>
+      </motion.div>
     </section>
   );
 }

@@ -40,3 +40,14 @@ body {
     cursor: none;
   }
 }
+
+@keyframes acb-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+@keyframes acb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+@keyframes acb-in    { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
