@@ -32,10 +32,11 @@ export function ProjectsView({ pushed }: { pushed: Record<string, string> }) {
       </section>
       <section className="px-6 py-20">
         {/* Keyed by category so the staggered entrance replays on every filter change. */}
+        <h2 className="sr-only">{t.projList}</h2>
         <div key={cat} className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-8">
           {shown.map((p, i) => (
             <div key={p.title} style={delay(i * 0.06)} className="card-in flex">
-              <ProjectCard project={p} pushed={pushed} />
+              <ProjectCard project={p} pushed={pushed} preload={i === 0} />
             </div>
           ))}
         </div>

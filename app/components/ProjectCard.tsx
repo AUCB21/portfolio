@@ -21,7 +21,7 @@ function relative(iso: string, now: number, locale: Locale) {
   return en ? `${y} year${y === 1 ? '' : 's'} ago` : `hace ${y} año${y === 1 ? '' : 's'}`;
 }
 
-export function ProjectCard({ project, pushed }: { project: Project; pushed: Record<string, string> }) {
+export function ProjectCard({ project, pushed, preload }: { project: Project; pushed: Record<string, string>; preload?: boolean }) {
   const { locale, t, pick } = useLocale();
   // "Updated X ago" depends on today's date, so it is only rendered on the client (server snapshot: null).
   const today = useSyncExternalStore(noopSubscribe, () => Math.floor(Date.now() / 864e5), () => null);
@@ -34,7 +34,7 @@ export function ProjectCard({ project, pushed }: { project: Project; pushed: Rec
   return (
     <article className="proj-card group flex flex-1 flex-col overflow-hidden bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg">
       {project.shot ? (
-        <PreviewWindow shot={project.shot} alt={`${t.shotOf} ${title}`} />
+        <PreviewWindow shot={project.shot} alt={`${t.shotOf} ${title}`} preload={preload} />
       ) : (
         <div className="relative h-48 flex-none overflow-hidden border-b border-line bg-mut50">
           <div aria-hidden="true" className="grid-bg absolute inset-0" />

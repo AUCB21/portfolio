@@ -43,7 +43,7 @@ export function HomeView({ pushed }: { pushed: Record<string, string> }) {
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-8">
             {projects.slice(0, 3).map((p, i) => (
               <Reveal key={p.title} delay={i * 0.1} className="flex">
-                <ProjectCard project={p} pushed={pushed} />
+                <ProjectCard project={p} pushed={pushed} preload={i === 0} />
               </Reveal>
             ))}
           </div>
@@ -62,10 +62,10 @@ export function HomeView({ pushed }: { pushed: Record<string, string> }) {
                 <div className="relative flex-1 overflow-hidden rounded-lg border border-line bg-bg p-6 transition-shadow duration-300 hover:shadow-md">
                   <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0" />
                   <div className="relative">
-                    <span className="mb-4 grid size-12 place-items-center rounded-md bg-pri10 text-fg">
+                    <div className="mb-3 flex items-center gap-3">
                       <Icon name={s.icon} size={24} />
-                    </span>
-                    <h3 className="m-0 mb-2 text-xl leading-[1.4] font-semibold">{pick(s.label)}</h3>
+                      <h3 className="m-0 text-xl leading-[1.4] font-semibold">{pick(s.label)}</h3>
+                    </div>
                     <p className="m-0 text-sm leading-[1.6] text-mut">{s.items.join(', ')}</p>
                   </div>
                 </div>

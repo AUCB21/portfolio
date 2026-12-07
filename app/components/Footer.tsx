@@ -12,7 +12,8 @@ const socials: { label: string; href: string; icon: IconName; external: boolean 
   { label: 'Email', href: `mailto:${site.email}`, icon: 'mail', external: false },
 ];
 
-const linkCls = 'text-mut transition-colors hover:text-fg';
+// py-1 makes the row 28px tall (WCAG 2.5.8 needs 24px); the lists' gap-1 keeps the old 32px rhythm
+const linkCls = 'inline-block py-1 text-mut transition-colors hover:text-fg';
 const headCls = 'm-0 text-lg font-semibold';
 
 export function Footer() {
@@ -25,12 +26,12 @@ export function Footer() {
           <div>
             <div className="title-grad inline-block text-xl leading-[1.3] font-bold">{site.name}</div>
             <p className="mt-4 text-mut">{t.tagline}</p>
-            <div className="mt-6 flex flex-col gap-3 text-sm text-mut">
-              <a href={`mailto:${site.email}`} className="flex items-center gap-3 transition-colors hover:text-fg">
+            <div className="mt-6 flex flex-col gap-1 text-sm text-mut">
+              <a href={`mailto:${site.email}`} className="flex items-center gap-3 py-1 transition-colors hover:text-fg">
                 <Icon name="mail" className="text-fg" />
                 {site.email}
               </a>
-              <span className="flex items-center gap-3">
+              <span className="flex items-center gap-3 py-1">
                 <Icon name="pin" className="text-fg" />
                 {site.location}
               </span>
@@ -38,7 +39,7 @@ export function Footer() {
           </div>
           <div>
             <h3 className={headCls}>{t.fNav}</h3>
-            <ul className="mt-4 flex list-none flex-col gap-3 p-0">
+            <ul className="mt-4 flex list-none flex-col gap-1 p-0">
               {PAGES.map((p) => (
                 <li key={p.key}>
                   <Link href={p.href} className={linkCls}>{t.nav[p.key]}</Link>
@@ -48,7 +49,7 @@ export function Footer() {
           </div>
           <div>
             <h3 className={headCls}>{t.fCv}</h3>
-            <ul className="mt-4 flex list-none flex-col gap-3 p-0">
+            <ul className="mt-4 flex list-none flex-col gap-1 p-0">
               <li><a href={site.cv.es} target="_blank" rel="noopener" className={linkCls}>{t.cvEs}</a></li>
               <li><a href={site.cv.en} target="_blank" rel="noopener" className={linkCls}>{t.cvEn}</a></li>
             </ul>

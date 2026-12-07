@@ -7,7 +7,7 @@
   color-scheme: light;
   --bg: #ffffff; --fg: #0a0a0a; --card: #ffffff;
   --pri: #171717; --prifg: #fafafa; --pri90: rgba(23,23,23,0.9); --pri10: rgba(23,23,23,0.08);
-  --mutbg: #f5f5f5; --mut: #737373; --mut50: rgba(245,245,245,0.5); --mut40: rgba(245,245,245,0.4); --mut30: rgba(245,245,245,0.3);
+  --mutbg: #f5f5f5; --mut: #6b6b6b; --mut50: rgba(245,245,245,0.5); --mut40: rgba(245,245,245,0.4); --mut30: rgba(245,245,245,0.3);
   --line: #e5e5e5; --ring: #0a0a0a; --glass: rgba(255,255,255,0.6); --grid: rgba(0,0,0,0.03);
   --danger: #ef4444; --tlring: #fdfdfd;
   --lgbg: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.08) 100%);
@@ -156,12 +156,19 @@ textarea::placeholder {
 .page-in { animation: acb-page .45s ease-out both; }
 .card-in { animation: acb-in .45s ease-out both; animation-delay: var(--d, 0s); }
 
+@keyframes acb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reduced motion keeps every state change but drops the movement: entrances become a short fade with no
+   stagger, and only non-spatial properties (color, opacity, shadow) still transition. Transforms, scale and
+   height changes snap. */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .page-in, .card-in { animation: acb-fade .25s ease-out both; }
   *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-delay: 0s !important;
-    transition-duration: .001ms !important;
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
     transition-delay: 0s !important;
-    scroll-behavior: auto !important;
   }
 }

@@ -24,6 +24,7 @@ export function CustomCursor() {
       }
       const target = e.target instanceof Element ? e.target : null;
       ts = target?.closest('a,button,input,textarea,select,label') ? 1.6 : 1;
+      if (!raf) raf = requestAnimationFrame(loop); // the loop sleeps once the ring has caught up
     };
     const onLeave = () => {
       shown = false;
@@ -37,12 +38,12 @@ export function CustomCursor() {
         el.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(${cs})`;
         el.style.opacity = '1';
       }
-      raf = requestAnimationFrame(loop);
+      const settled = Math.abs(tx - cx) < 0.1 && Math.abs(ty - cy) < 0.1 && Math.abs(ts - cs) < 0.01;
+      raf = !shown || settled ? 0 : requestAnimationFrame(loop);
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
-    raf = requestAnimationFrame(loop);
     return () => {
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);

@@ -60,7 +60,6 @@ export function Header() {
   }, []);
 
   const onNav = (href: string) => (e: React.MouseEvent) => {
-    setMenu(false);
     if (href === pathname) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -80,7 +79,7 @@ export function Header() {
       {/* Desktop: floating pill */}
       <header className="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center px-4 lg:flex">
         <nav
-          aria-label="Principal"
+          aria-label={t.navLabel}
           data-scrolled={scrolled}
           className="glass nav-top pointer-events-auto grid w-full max-w-[1000px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3"
         >
@@ -122,11 +121,13 @@ export function Header() {
 
       {/* Below lg: bottom tab bar + overflow menu */}
       <div className="lg:hidden">
-        <div onClick={() => setMenu(false)} aria-hidden="true" className={`fixed inset-0 z-48 ${menu ? 'visible' : 'invisible'}`} />
+        {/* Native popover: Escape, light dismiss and focus return come from the browser. display is only set by open:, because a plain flex class would defeat its closed display:none. */}
         <div
-          role="dialog"
+          id="more-menu"
+          popover="auto"
           aria-label={t.menuLabel}
-          className={`glass nav-pop fixed right-4 bottom-[calc(84px+env(safe-area-inset-bottom))] z-49 flex w-[min(240px,calc(100vw-32px))] origin-bottom-right flex-col gap-1 rounded-3xl p-2 transition-[opacity,transform,visibility] duration-300 ${menu ? 'visible scale-100 translate-y-0 opacity-100' : 'invisible translate-y-2 scale-[0.96] opacity-0'}`}
+          onToggle={(e) => setMenu(e.newState === 'open')}
+          className="glass nav-pop top-auto right-4 bottom-[calc(84px+env(safe-area-inset-bottom))] left-auto m-0 w-[min(240px,calc(100vw-32px))] origin-bottom-right translate-y-2 scale-[0.96] flex-col gap-1 overflow-visible rounded-3xl p-2 text-fg opacity-0 transition-[opacity,scale,translate,display,overlay] transition-discrete duration-300 open:flex open:translate-y-0 open:scale-100 open:opacity-100 starting:open:translate-y-2 starting:open:scale-[0.96] starting:open:opacity-0"
         >
           <button onClick={toggle} aria-label={t.langLabel} className="flex h-11 cursor-pointer items-center justify-between rounded-xl px-3.5 text-[15px] font-medium transition-colors hover:bg-mutbg">
             <span>{t.langLabel}</span>
@@ -145,7 +146,7 @@ export function Header() {
         </div>
 
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(12px+env(safe-area-inset-bottom))] z-50 flex justify-center gap-2 px-4">
-          <nav aria-label="Principal" className="glass nav-dock pointer-events-auto relative grid h-15 max-w-110 flex-1 grid-cols-4 rounded-full p-1">
+          <nav aria-label={t.navLabel} className="glass nav-dock pointer-events-auto relative grid h-15 max-w-110 flex-1 grid-cols-4 rounded-full p-1">
             <span
               aria-hidden="true"
               style={{ transform: `translateX(${Math.max(0, activeIndex) * 100}%)` }}
@@ -165,7 +166,7 @@ export function Header() {
             ))}
           </nav>
           <button
-            onClick={() => setMenu((m) => !m)}
+            popoverTarget="more-menu"
             aria-label={t.menuLabel}
             aria-expanded={menu}
             className="glass nav-dock pointer-events-auto grid size-15 flex-none cursor-pointer place-items-center rounded-full text-fg [-webkit-tap-highlight-color:transparent]"

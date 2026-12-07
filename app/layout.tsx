@@ -25,16 +25,15 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
     siteName: site.name,
-    images: [{ url: '/portfolio_favicon.png', alt: site.name }],
+    images: [{ url: '/og.jpg', width: 1200, height: 796, alt: site.name }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: fullTitle,
     description: site.description,
-    images: ['/portfolio_favicon.png'],
+    images: ['/og.jpg'],
   },
-  icons: { icon: '/portfolio_favicon.png', apple: '/portfolio_favicon.png' },
 };
 
 const personJsonLd = {
