@@ -7,9 +7,9 @@ export type Pair = readonly [string, string];
 export const site = {
   name: 'Augusto Contreras Braillard',
   initials: 'ACB',
-  title: 'Full Stack & AI Engineer',
+  title: 'Full Stack Developer & AI Enthusiast',
   description:
-    'Full Stack & AI Engineer en Buenos Aires. Aplicaciones web, herramientas para agentes de IA y consultoría SAP Business One.',
+    'Full Stack Developer & AI Enthusiast en Buenos Aires. Aplicaciones web, herramientas para agentes de IA y consultoría SAP Business One.',
   url: 'https://acbportfolio.vercel.app',
   email: 'aucontrerasb@gmail.com',
   location: 'Buenos Aires, Argentina',
@@ -31,13 +31,13 @@ export const PAGES = [
 const es = {
   nav: { home: 'Inicio', projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
   cv: 'Descargar CV', avail: 'Disponible', themeLabel: 'Cambiar tema', langLabel: 'Cambiar idioma', menuLabel: 'Menú',
-  heroStrong: 'Full Stack & AI Engineer en Buenos Aires.',
-  heroRest: ' Construyo aplicaciones web y herramientas para agentes de IA, y trabajo como consultor técnico SAP Business One. Busco un rol Full Stack o AI Engineer junior, proyectos independientes y consultoría SAP B1.',
+  heroStrong: 'Full Stack Developer & AI Enthusiast en Buenos Aires.',
+  heroRest: ' Construyo aplicaciones web y herramientas para agentes de IA, y trabajo como consultor técnico SAP Business One. Busco un rol de desarrollador Full Stack junior, proyectos independientes y consultoría SAP B1.',
   heroCta1: 'Ver proyectos', heroCta2: 'Contactame',
   mockAlt: 'Página de inicio de Comunidad Penalista',
   featTitle: 'Proyectos destacados', featDesc: 'De plataformas web completas a herramientas para agentes de IA.', featAll: 'Ver todos los proyectos',
   stackTitle: 'Stack', stackDesc: 'Tecnologías que uso en mi trabajo y en mis proyectos.',
-  ctaTitle: '¿Trabajamos juntos?', ctaDesc: 'Estoy disponible para un rol Full Stack o AI Engineer junior, proyectos independientes y consultoría SAP B1.', ctaBtn: 'Contactame',
+  ctaTitle: '¿Trabajamos juntos?', ctaDesc: 'Estoy disponible para un rol de desarrollador Full Stack junior, proyectos independientes y consultoría SAP B1.', ctaBtn: 'Contactame',
   projTitle: 'Proyectos', projDesc: 'Aplicaciones web, herramientas para agentes de IA y utilidades OSINT.',
   cats: { all: 'Todos', ai: 'IA y agentes', web: 'Aplicaciones web', osint: 'OSINT' },
   updated: 'Actualizado', private: 'Repo privado', shotOf: 'Captura de',
@@ -55,19 +55,19 @@ const es = {
   phName: 'Tu nombre', phEmail: 'tu@email.com', phCompany: 'Nombre de la empresa', phMessage: 'Contame sobre el rol o el proyecto',
   submit: 'Enviar mensaje', mailSubject: 'Contacto desde el portfolio', mailCompany: 'Empresa',
   eName: 'Ingresá al menos 2 caracteres.', eEmail: 'Ingresá un email válido.', eMessage: 'Escribí al menos 10 caracteres.',
-  fNav: 'Navegación', fCv: 'Currículum', fConnect: 'Conectar', cvEs: 'CV en español', cvEn: 'CV in English', tagline: 'Full Stack & AI Engineer.',
+  fNav: 'Navegación', fCv: 'Currículum', fConnect: 'Conectar', cvEs: 'CV en español', cvEn: 'CV in English', tagline: 'Full Stack Developer & AI Enthusiast.',
 };
 
 const en: typeof es = {
   nav: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact' },
   cv: 'Download CV', avail: 'Available', themeLabel: 'Toggle theme', langLabel: 'Change language', menuLabel: 'Menu',
-  heroStrong: 'Full Stack & AI Engineer in Buenos Aires.',
-  heroRest: ' I build web apps and tools for AI agents, and work as an SAP Business One technical consultant. Open to junior Full Stack or AI Engineer roles, freelance projects and SAP B1 consulting.',
+  heroStrong: 'Full Stack Developer & AI Enthusiast in Buenos Aires.',
+  heroRest: ' I build web apps and tools for AI agents, and work as an SAP Business One technical consultant. Open to junior Full Stack Developer roles, freelance projects and SAP B1 consulting.',
   heroCta1: 'View projects', heroCta2: 'Get in touch',
   mockAlt: 'Comunidad Penalista home page',
   featTitle: 'Featured projects', featDesc: 'From full web platforms to tooling for AI agents.', featAll: 'View all projects',
   stackTitle: 'Stack', stackDesc: 'Technologies I use at work and in my projects.',
-  ctaTitle: "Let's work together", ctaDesc: "I'm available for junior Full Stack or AI Engineer roles, freelance projects and SAP B1 consulting.", ctaBtn: 'Get in touch',
+  ctaTitle: "Let's work together", ctaDesc: "I'm available for junior Full Stack Developer roles, freelance projects and SAP B1 consulting.", ctaBtn: 'Get in touch',
   projTitle: 'Projects', projDesc: 'Web apps, tooling for AI agents and OSINT utilities.',
   cats: { all: 'All', ai: 'AI and agents', web: 'Web apps', osint: 'OSINT' },
   updated: 'Updated', private: 'Private repo', shotOf: 'Screenshot of',
@@ -85,7 +85,7 @@ const en: typeof es = {
   phName: 'Your name', phEmail: 'you@email.com', phCompany: 'Company name', phMessage: 'Tell me about the role or project',
   submit: 'Send message', mailSubject: 'Contact from portfolio', mailCompany: 'Company',
   eName: 'Enter at least 2 characters.', eEmail: 'Enter a valid email.', eMessage: 'Write at least 10 characters.',
-  fNav: 'Navigation', fCv: 'Résumé', fConnect: 'Connect', cvEs: 'CV en español', cvEn: 'CV in English', tagline: 'Full Stack & AI Engineer.',
+  fNav: 'Navigation', fCv: 'Résumé', fConnect: 'Connect', cvEs: 'CV en español', cvEn: 'CV in English', tagline: 'Full Stack Developer & AI Enthusiast.',
 };
 
 export const T = { es, en };
