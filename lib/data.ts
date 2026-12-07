@@ -30,7 +30,7 @@ export const PAGES = [
 
 const es = {
   nav: { home: 'Inicio', projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
-  cv: 'Descargar CV', avail: 'Disponible', themeLabel: 'Cambiar tema', langLabel: 'Cambiar idioma', menuLabel: 'Menú',
+  cv: 'Descargar CV', themeLabel: 'Cambiar tema', langLabel: 'Cambiar idioma', menuLabel: 'Menú',
   heroStrong: 'Full Stack Developer & AI Enthusiast en Buenos Aires.',
   heroRest: ' Construyo aplicaciones web y herramientas para agentes de IA, y trabajo como consultor técnico SAP Business One. Busco un rol de desarrollador Full Stack, proyectos independientes y consultoría SAP B1.',
   heroCta1: 'Ver proyectos', heroCta2: 'Contactame',
@@ -60,7 +60,7 @@ const es = {
 
 const en: typeof es = {
   nav: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact' },
-  cv: 'Download CV', avail: 'Available', themeLabel: 'Toggle theme', langLabel: 'Change language', menuLabel: 'Menu',
+  cv: 'Download CV', themeLabel: 'Toggle theme', langLabel: 'Change language', menuLabel: 'Menu',
   heroStrong: 'Full Stack Developer & AI Enthusiast in Buenos Aires.',
   heroRest: ' I build web apps and tools for AI agents, and work as an SAP Business One technical consultant. Open to Full Stack Developer roles, freelance projects and SAP B1 consulting.',
   heroCta1: 'View projects', heroCta2: 'Get in touch',

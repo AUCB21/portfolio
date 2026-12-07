@@ -12,22 +12,12 @@ import { delay } from '@/lib/css';
 import { projects, site, skills } from '@/lib/data';
 
 export function HomeView({ pushed }: { pushed: Record<string, string> }) {
-  const { locale, t, pick } = useLocale();
+  const { t, pick } = useLocale();
 
   return (
     <>
       <section className="overflow-hidden px-4 pt-12">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-8 text-center">
-          <div style={delay(0)} className="rise box-border inline-flex h-[26px] items-center gap-2.5 rounded-full border border-line px-2.5 text-xs font-semibold">
-            <span className="flex items-center gap-1.5 text-mut">
-              <span className="size-1.5 rounded-full bg-[#22c55e]" />
-              {t.avail}
-            </span>
-            <a href={site.cv[locale]} target="_blank" rel="noopener" className="flex items-center gap-1 hover:underline">
-              {t.cv}
-              <Icon name="arrowRight" size={12} />
-            </a>
-          </div>
           <h1
             style={delay(0.1)}
             className="rise title-grad m-0 inline-block max-w-[1100px] text-[clamp(40px,6vw,72px)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance drop-shadow-[0_25px_25px_rgba(0,0,0,0.15)]"
