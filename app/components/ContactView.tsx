@@ -53,7 +53,11 @@ function CopyEmail() {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
-    await navigator.clipboard.writeText(site.email);
+    try {
+      await navigator.clipboard.writeText(site.email);
+    } catch {
+      return; // permission denied or insecure context: the address stays visible beside the button
+    }
     setCopied(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2000);

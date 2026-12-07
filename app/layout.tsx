@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
     siteName: site.name,
-    images: [{ url: '/shots/penalista.png', alt: site.name }],
+    images: [{ url: '/portfolio_favicon.png', alt: site.name }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: fullTitle,
     description: site.description,
-    images: ['/shots/penalista.png'],
+    images: ['/portfolio_favicon.png'],
   },
   icons: { icon: '/portfolio_favicon.png', apple: '/portfolio_favicon.png' },
 };
