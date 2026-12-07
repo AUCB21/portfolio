@@ -112,7 +112,7 @@ export function Header() {
             <button onClick={toggleTheme} aria-label={t.themeLabel} className="grid size-9 cursor-pointer place-items-center rounded-full transition-colors hover:bg-mutbg">
               <ThemeIcons size={18} />
             </button>
-            <a href={site.cv[locale]} target="_blank" rel="noopener" className="btn btn-pri ml-1 h-[38px] px-4 whitespace-nowrap">
+            <a href={site.cv[locale]} target="_blank" rel="noopener" className="btn ml-1 h-9 border border-line bg-pri10 px-4 whitespace-nowrap text-fg hover:bg-mutbg">
               <Icon name="download" />
               {t.cv}
             </a>
