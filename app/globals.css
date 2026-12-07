@@ -119,6 +119,21 @@ textarea::placeholder {
   .nav-top[data-scrolled="true"] {
     box-shadow: var(--lgin), 0 1px 2px rgba(0,0,0,0.05), 0 12px 32px -12px rgba(0,0,0,0.18);
   }
+  /* Project card geometry. Footer buttons sit snug in the card's bottom corner: even padding on every
+     side, and a radius concentric with the card = card radius - border - padding. */
+  .proj-card {
+    --card-r: 16px;
+    --card-bw: 1px;
+    --foot-p: 8px;
+    border: var(--card-bw) solid var(--line);
+    border-radius: var(--card-r);
+  }
+  .proj-foot {
+    padding: var(--foot-p);
+  }
+  .card-btn {
+    border-radius: calc(var(--card-r) - var(--card-bw) - var(--foot-p));
+  }
   .nav-dock {
     box-shadow: var(--lgin), 0 1px 2px rgba(0,0,0,0.05), 0 12px 32px -12px rgba(0,0,0,0.22);
   }

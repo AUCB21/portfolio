@@ -33,7 +33,7 @@ export function ProjectCard({ project, pushed }: { project: Project; pushed: Rec
   const meta = project.private ? t.private : latest && now ? `${t.updated} ${relative(latest, now, locale)}` : '';
 
   return (
-    <article className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-line bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg">
+    <article className="proj-card group flex flex-1 flex-col overflow-hidden bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg">
       <div className="relative h-48 flex-none overflow-hidden border-b border-line bg-mut50">
         {project.shot ? (
           <BrowserWindow url={project.shot.url}>
@@ -67,14 +67,14 @@ export function ProjectCard({ project, pushed }: { project: Project; pushed: Rec
         <h3 className="m-0 mb-2 text-xl leading-[1.4] font-semibold tracking-[-0.025em]">{title}</h3>
         <p className="m-0 text-sm leading-[1.6] text-pretty text-mut">{pick(project.desc)}</p>
       </div>
-      <div className="flex min-h-[61px] flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line bg-mut50 px-6 py-3">
-        <span className="flex items-center gap-1.5 text-xs text-mut">
+      <div className="proj-foot flex flex-wrap items-center justify-between gap-2 border-t border-line bg-mut50">
+        <span className="flex items-center gap-1.5 pl-4 text-xs text-mut">
           {project.private && <Icon name="lock" size={14} />}
           <span>{meta}</span>
         </span>
-        <div className="flex flex-wrap gap-2">
+        <div className="ml-auto flex flex-wrap gap-2">
           {project.links.map(([label, href]) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-out h-9 px-3">
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="btn card-btn h-9 border border-line bg-pri10 px-3 text-fg hover:bg-mutbg">
               {label}
               <Icon name="external" />
             </a>
