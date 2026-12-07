@@ -19,8 +19,9 @@ function validate(f: Form, t: Dict) {
   return e;
 }
 
-const channelCls = 'flex items-start gap-4 rounded-lg border border-line bg-glass p-6 transition-shadow duration-300 hover:shadow-md';
-const linkCls = 'inline-flex items-center gap-1.5 hover:underline';
+const channelCls = 'flex flex-wrap items-start gap-4 rounded-lg border border-line bg-glass p-6 transition-shadow duration-300 hover:shadow-md';
+// min-h-11: these are standalone actions, so they get a full 44px touch target
+const linkCls = 'inline-flex min-h-11 items-center gap-1.5 hover:underline';
 const inputCls = 'box-border h-10 w-full rounded-md bg-bg px-3 py-2 font-[inherit] text-sm text-fg outline-none transition-[box-shadow,border-color] focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-bg';
 
 function Channel({ icon, title, children }: { icon: IconName; title: string; children: React.ReactNode }) {
@@ -29,7 +30,8 @@ function Channel({ icon, title, children }: { icon: IconName; title: string; chi
       <span className="grid size-12 flex-none place-items-center rounded-full bg-pri10">
         <Icon name={icon} size={22} />
       </span>
-      <div className="flex min-w-0 flex-col gap-1">
+      {/* basis-40 (10rem): at large text sizes the text column drops under the icon instead of being squeezed */}
+      <div className="flex min-w-0 flex-1 basis-40 flex-col gap-1">
         <h3 className="m-0 text-lg leading-[1.4] font-semibold">{title}</h3>
         {children}
       </div>
@@ -39,7 +41,7 @@ function Channel({ icon, title, children }: { icon: IconName; title: string; chi
 
 function ChannelLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`${linkCls} mt-1.5 text-sm font-medium`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`${linkCls} text-sm font-medium`}>
       {children}
       <Icon name="arrowRight" size={14} />
     </a>
@@ -159,7 +161,7 @@ export function ContactView() {
             <div className="flex flex-col gap-4">
               <Channel icon="mail" title="Email">
                 <p className="m-0 [overflow-wrap:anywhere] text-mut">{site.email}</p>
-                <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                <div className="flex flex-wrap gap-x-5 text-sm font-medium">
                   <CopyEmail />
                   <a href={`mailto:${site.email}`} className={linkCls}>
                     {t.sendMail}

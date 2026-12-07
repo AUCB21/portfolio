@@ -28,8 +28,8 @@ export function Footer() {
             <p className="mt-4 text-mut">{t.tagline}</p>
             <div className="mt-6 flex flex-col gap-1 text-sm text-mut">
               <a href={`mailto:${site.email}`} className="flex items-center gap-3 py-1 transition-colors hover:text-fg">
-                <Icon name="mail" className="text-fg" />
-                {site.email}
+                <Icon name="mail" className="flex-none text-fg" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{site.email}</span>
               </a>
               <span className="flex items-center gap-3 py-1">
                 <Icon name="pin" className="text-fg" />

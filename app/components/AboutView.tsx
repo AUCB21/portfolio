@@ -18,12 +18,13 @@ export function AboutView() {
 
       <section className="px-6 pt-4 pb-20">
         <div className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-12">
-          <Reveal className="relative h-[400px] overflow-hidden rounded-lg border border-line bg-mutbg">
+          <Reveal className="@container relative h-[400px] overflow-hidden rounded-lg border border-line bg-mutbg">
             {site.avatar ? (
               <Image src={site.avatar} alt={site.name} fill sizes="(min-width: 1280px) 616px, 100vw" className="object-cover" />
             ) : (
               <div className="grid-bg grid size-full place-items-center">
-                <span className="title-grad text-8xl font-bold tracking-[-0.04em]" aria-label={site.name}>{site.initials}</span>
+                {/* 28cqw: the initials shrink with the tile, so large text sizes cannot push them out of it */}
+                <span role="img" aria-label={site.name} className="title-grad text-[min(6rem,28cqw)] font-bold tracking-[-0.04em]">{site.initials}</span>
               </div>
             )}
           </Reveal>
@@ -52,13 +53,13 @@ export function AboutView() {
                 <Reveal
                   key={e.org}
                   delay={i * 0.1}
-                  className="relative grid grid-cols-[40px_minmax(0,1fr)] items-center gap-x-5 md:grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] md:gap-x-8"
+                  className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-5 md:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] md:gap-x-8"
                 >
                   <div className="col-start-1 row-start-1 grid size-10 place-items-center justify-self-center rounded-full bg-pri text-prifg shadow-[0_0_0_6px_var(--tlring)] md:col-start-2">
                     <Icon name={e.icon} size={20} />
                   </div>
                   <div
-                    className={`col-start-2 row-start-1 rounded-lg border border-line bg-bg p-6 text-left shadow-sm ${i % 2 === 0 ? 'md:col-start-1 md:text-right' : 'md:col-start-3'}`}
+                    className={`col-start-2 row-start-1 rounded-lg border border-line bg-bg p-6 text-left shadow-sm [overflow-wrap:anywhere] ${i % 2 === 0 ? 'md:col-start-1 md:text-right' : 'md:col-start-3'}`}
                   >
                     <div className="mb-2 text-xl font-bold">{pick(e.period)}</div>
                     <h3 className="m-0 mb-1 text-lg leading-[1.4] font-semibold">{pick(e.role)}</h3>

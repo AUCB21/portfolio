@@ -21,7 +21,7 @@ function Dot({ color, glyph, label, onClick }: { color: string; glyph: string; l
     >
       <span
         aria-hidden="true"
-        className="absolute inset-0 grid place-items-center text-[9px] leading-none font-bold text-black/60 opacity-0 transition-opacity group-hover/dot:opacity-100 group-focus-visible/dot:opacity-100"
+        className="absolute inset-0 grid place-items-center text-[9px] leading-none font-bold text-tl-glyph opacity-0 transition-opacity group-hover/dot:opacity-100 group-focus-visible/dot:opacity-100"
       >
         {glyph}
       </span>
@@ -38,14 +38,18 @@ function WindowBar({ url, onClose, onMinimize, onExpand, minimized }: {
 }) {
   const { t } = useLocale();
   return (
-    <div className="grid h-8 flex-none grid-cols-[1fr_auto_1fr] items-center gap-2 bg-mut40 px-4">
-      <div className="flex gap-3">
-        <Dot color="bg-[#ef4444]" glyph="×" label={t.winClose} onClick={onClose} />
-        <Dot color="bg-[#eab308]" glyph="−" label={minimized ? t.winRestore : t.winMin} onClick={onMinimize} />
-        <Dot color="bg-[#22c55e]" glyph="+" label={t.winExpand} onClick={onExpand} />
+    // Dots | URL | spacer (3 dots + 2 gaps = 3.75rem, w-15) keeps the URL centred. Container-query rem units follow the text size,
+    // so when the bar is narrower than 16rem (large text, tiny viewport) the URL drops under the dots instead of vanishing.
+    <div className="@container flex-none bg-mut40 px-4">
+      <div className="grid min-h-8 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 @max-[16rem]:grid-cols-1 @max-[16rem]:gap-y-1 @max-[16rem]:py-1.5">
+        <div className="flex flex-none gap-3">
+          <Dot color="bg-tl-red" glyph="×" label={t.winClose} onClick={onClose} />
+          <Dot color="bg-tl-yellow" glyph="−" label={minimized ? t.winRestore : t.winMin} onClick={onMinimize} />
+          <Dot color="bg-tl-green" glyph="+" label={t.winExpand} onClick={onExpand} />
+        </div>
+        <span className="min-w-0 truncate text-center text-xs font-medium text-mut @max-[16rem]:text-left">{url}</span>
+        <span aria-hidden="true" className="w-15 @max-[16rem]:hidden" />
       </div>
-      <span className="min-w-0 truncate text-xs font-medium text-mut">{url}</span>
-      <span />
     </div>
   );
 }
@@ -65,12 +69,12 @@ function Lightbox({ shot, alt, onClose }: { shot: Shot; alt: string; onClose: ()
       aria-label={alt}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} // a click on the backdrop targets the dialog itself
-      className="page-in m-auto max-h-[calc(100dvh-32px)] w-[min(1100px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-line bg-bg p-0 text-fg shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm open:flex"
+      className="page-in m-auto max-h-[calc(100dvh-32px)] w-[min(1100px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-line bg-bg p-0 text-fg shadow-2xl backdrop:bg-scrim backdrop:backdrop-blur-sm open:flex"
     >
       <div className="border-b border-line">
         <WindowBar url={shot.url} onClose={() => ref.current?.close()} />
       </div>
-      <div className="min-h-0 overflow-auto">
+      <div className="min-h-0 overflow-auto overscroll-contain">
         <Image src={shot.src} alt={alt} width={shot.w} height={shot.h} sizes="(min-width: 1132px) 1100px, 100vw" className="block h-auto w-full" />
       </div>
     </dialog>

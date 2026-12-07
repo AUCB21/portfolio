@@ -10,6 +10,8 @@
   --mutbg: #f5f5f5; --mut: #6b6b6b; --mut50: rgba(245,245,245,0.5); --mut40: rgba(245,245,245,0.4); --mut30: rgba(245,245,245,0.3);
   --line: #e5e5e5; --ring: #0a0a0a; --glass: rgba(255,255,255,0.6); --grid: rgba(0,0,0,0.03);
   --danger: #ef4444; --tlring: #fdfdfd;
+  /* Window traffic lights and the overlay scrim keep their meaning in both themes, so .dark does not override them */
+  --tl-red: #ef4444; --tl-yellow: #eab308; --tl-green: #22c55e; --tl-glyph: rgba(0,0,0,0.6); --scrim: rgba(0,0,0,0.6);
   --lgbg: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.08) 100%);
   --lgborder: rgba(0,0,0,0.07);
   --lgin: inset 0 1px 0.5px rgba(255,255,255,0.95), inset 0 -1px 0.5px rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.35), inset 0 -8px 16px -10px rgba(0,0,0,0.06);
@@ -46,12 +48,23 @@
   --color-glass: var(--glass);
   --color-danger: var(--danger);
   --color-tlring: var(--tlring);
+  --color-tl-red: var(--tl-red);
+  --color-tl-yellow: var(--tl-yellow);
+  --color-tl-green: var(--tl-green);
+  --color-tl-glyph: var(--tl-glyph);
+  --color-scrim: var(--scrim);
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* so locking scroll under the lightbox does not shift the page */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* A modal dialog makes the page inert but not unscrollable; lock it while the lightbox is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
