@@ -82,7 +82,7 @@ export function Header() {
         <nav
           aria-label="Principal"
           data-scrolled={scrolled}
-          className="glass nav-top pointer-events-auto grid h-14 w-full max-w-[1000px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 rounded-full px-2"
+          className="glass nav-top pointer-events-auto grid w-full max-w-[1000px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3"
         >
           <Link href="/" onClick={onNav('/')} className="title-grad justify-self-start pl-3.5 text-xl font-bold tracking-[-0.02em]">
             {site.initials}
@@ -112,7 +112,7 @@ export function Header() {
             <button onClick={toggleTheme} aria-label={t.themeLabel} className="grid size-9 cursor-pointer place-items-center rounded-full transition-colors hover:bg-mutbg">
               <ThemeIcons size={18} />
             </button>
-            <a href={site.cv[locale]} target="_blank" rel="noopener" className="btn ml-1 h-9 border border-line bg-pri10 px-4 whitespace-nowrap text-fg hover:bg-mutbg">
+            <a href={site.cv[locale]} target="_blank" rel="noopener" className="btn nav-btn ml-1 border border-line bg-pri10 px-4 whitespace-nowrap text-fg hover:bg-mutbg">
               <Icon name="download" />
               {t.cv}
             </a>

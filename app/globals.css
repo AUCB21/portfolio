@@ -97,9 +97,24 @@ textarea::placeholder {
     -webkit-backdrop-filter: blur(14px) saturate(1.4) brightness(1.03);
     backdrop-filter: blur(14px) saturate(1.4) brightness(1.03);
   }
+  /* Desktop nav geometry: everything inside derives from these four values. */
   .nav-top {
+    --nav-h: 56px;
+    --nav-r: calc(var(--nav-h) / 2);
+    --nav-p: 8px;
+    --nav-bw: 1px;
+    height: var(--nav-h);
+    padding-inline: var(--nav-p);
+    border-width: var(--nav-bw);
+    border-radius: var(--nav-r);
     box-shadow: var(--lgin), 0 1px 2px rgba(0,0,0,0.04);
     transition: box-shadow .3s, background-color .3s, border-color .3s;
+  }
+  /* A control that touches the nav's padding edge: concentric radius = outer radius - border - padding,
+     and it fills the height left by that same padding so the gap is even on every side. */
+  .nav-btn {
+    height: calc(var(--nav-h) - 2 * (var(--nav-bw) + var(--nav-p)));
+    border-radius: calc(var(--nav-r) - var(--nav-bw) - var(--nav-p));
   }
   .nav-top[data-scrolled="true"] {
     box-shadow: var(--lgin), 0 1px 2px rgba(0,0,0,0.05), 0 12px 32px -12px rgba(0,0,0,0.18);
