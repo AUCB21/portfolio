@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { Cta } from './Cta';
 import { Icon } from './Icon';
@@ -34,30 +33,6 @@ export function HomeView({ pushed }: { pushed: Record<string, string> }) {
               {t.heroCta2}
               <Icon name="arrowRight" />
             </Link>
-          </div>
-          <div
-            style={delay(0.45)}
-            className="zoom w-full pt-8 [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
-          >
-            <a
-              href="https://comunidad-penalista.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mx-auto block max-w-4xl overflow-hidden rounded-lg border border-line bg-bg shadow-xl"
-            >
-              <div className="grid h-8 grid-cols-[1fr_auto_1fr] items-center border-b border-line bg-mut40 px-4">
-                <div className="flex gap-2">
-                  <span className="size-3 rounded-full bg-[#ef4444]" />
-                  <span className="size-3 rounded-full bg-[#eab308]" />
-                  <span className="size-3 rounded-full bg-[#22c55e]" />
-                </div>
-                <span className="text-xs font-medium text-mut">comunidad-penalista.vercel.app</span>
-                <span />
-              </div>
-              <div className="relative aspect-[1440/900] overflow-hidden">
-                <Image src="/shots/penalista.png" alt={t.mockAlt} fill priority sizes="(min-width: 896px) 896px, 100vw" className="object-cover object-top" />
-              </div>
-            </a>
           </div>
         </div>
       </section>

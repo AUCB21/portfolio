@@ -34,7 +34,6 @@ const es = {
   heroStrong: 'Full Stack Developer & AI Enthusiast en Buenos Aires.',
   heroRest: ' Construyo aplicaciones web y herramientas para agentes de IA, y trabajo como consultor técnico SAP Business One. Busco un rol de desarrollador Full Stack, proyectos independientes y consultoría SAP B1.',
   heroCta1: 'Ver proyectos', heroCta2: 'Contactame',
-  mockAlt: 'Página de inicio de Comunidad Penalista',
   featTitle: 'Proyectos destacados', featDesc: 'De plataformas web completas a herramientas para agentes de IA.', featAll: 'Ver todos los proyectos',
   stackTitle: 'Stack', stackDesc: 'Tecnologías que uso en mi trabajo y en mis proyectos.',
   ctaTitle: '¿Trabajamos juntos?', ctaDesc: 'Estoy disponible para un rol de desarrollador Full Stack, proyectos independientes y consultoría SAP B1.', ctaBtn: 'Contactame',
@@ -64,7 +63,6 @@ const en: typeof es = {
   heroStrong: 'Full Stack Developer & AI Enthusiast in Buenos Aires.',
   heroRest: ' I build web apps and tools for AI agents, and work as an SAP Business One technical consultant. Open to Full Stack Developer roles, freelance projects and SAP B1 consulting.',
   heroCta1: 'View projects', heroCta2: 'Get in touch',
-  mockAlt: 'Comunidad Penalista home page',
   featTitle: 'Featured projects', featDesc: 'From full web platforms to tooling for AI agents.', featAll: 'View all projects',
   stackTitle: 'Stack', stackDesc: 'Technologies I use at work and in my projects.',
   ctaTitle: "Let's work together", ctaDesc: "I'm available for Full Stack Developer roles, freelance projects and SAP B1 consulting.", ctaBtn: 'Get in touch',
@@ -104,33 +102,33 @@ export type Project = {
   repos: readonly string[];
   stack: readonly string[];
   links: readonly (readonly [label: string, href: string])[];
-  /** Path under /public */
-  shot?: string;
+  /** Screenshot (path under /public) shown in a browser-window frame labelled with url */
+  shot?: { src: string; url: string };
   desc: Pair;
 };
 
 const GH = site.github + '/';
 
 export const projects: readonly Project[] = [
-  { title: 'Comunidad Penalista', cat: 'web', icon: 'scale', private: true, repos: [], stack: ['Next.js 16', 'Supabase', 'Playwright'], links: [['Demo', 'https://comunidad-penalista.vercel.app']], shot: '/shots/penalista.png',
+  { title: 'Comunidad Penalista', cat: 'web', icon: 'scale', private: true, repos: [], stack: ['Next.js 16', 'Supabase', 'Playwright'], links: [['Demo', 'https://comunidad-penalista.vercel.app']], shot: { src: '/shots/penalista.png', url: 'comunidad-penalista.vercel.app' },
     desc: ['Centro de encuentro para estudiantes de derecho penal en Argentina: material de estudio y de práctica, jurisprudencia, gestión de usuarios y una mini red social. Incluye visor de PDF y QA automatizado con Playwright.',
       'A meeting point for criminal law students in Argentina: study and practice material, case law, user management and a small social network. Includes a PDF viewer and automated QA with Playwright.'] },
   { title: 'Rienda', cat: 'ai', icon: 'bot', repos: ['rienda'], stack: ['Python', 'llama.cpp', 'SearXNG'], links: [['GitHub', GH + 'Rienda']],
     desc: ['Harness completo para agentes de código e investigación. Combina un feedback loop que verifica y corrige cada paso, herramientas propias para modelos open source pequeños y soporte para proveedores externos. Corre con llama.cpp, un servidor en la LAN o APIs como Gemini.',
       'A complete harness for coding and research agents. It combines a feedback loop that checks and corrects every step, custom tooling built for small open source models and support for external providers. Runs on llama.cpp, a LAN server or APIs such as Gemini.'] },
-  { title: 'CC-Tracker', cat: 'ai', icon: 'chart', repos: ['cc-tracker'], stack: ['Next.js 16', 'Supabase', 'TypeScript'], links: [['GitHub', GH + 'CC-Tracker']], shot: '/shots/cctracker-overview.png',
+  { title: 'CC-Tracker', cat: 'ai', icon: 'chart', repos: ['cc-tracker'], stack: ['Next.js 16', 'Supabase', 'TypeScript'], links: [['GitHub', GH + 'CC-Tracker']], shot: { src: '/shots/cctracker-overview.png', url: 'github.com/AUCB21/CC-Tracker' },
     desc: ['Middleware local para Claude Code. Registra sesiones, planes, tareas, prompts, uso de herramientas y costo, con un dashboard de analítica completo.',
       'Local middleware for Claude Code. Tracks sessions, plans, tasks, prompts, tool usage and cost, with a full analytics dashboard.'] },
-  { title: 'tu-canchitapp', cat: 'web', icon: 'calendar', repos: ['tu-canchitapp'], stack: ['Next.js 16', 'Drizzle', 'Supabase'], links: [['Demo', 'https://tu-canchitapp.vercel.app'], ['GitHub', GH + 'tu-canchitapp']], shot: '/shots/canchitapp.png',
+  { title: 'tu-canchitapp', cat: 'web', icon: 'calendar', repos: ['tu-canchitapp'], stack: ['Next.js 16', 'Drizzle', 'Supabase'], links: [['Demo', 'https://tu-canchitapp.vercel.app'], ['GitHub', GH + 'tu-canchitapp']], shot: { src: '/shots/canchitapp.png', url: 'tu-canchitapp.vercel.app' },
     desc: ['Panel de administración para complejos deportivos: reservas, turnos fijos, clientes, pagos y configuración de canchas.',
       'Admin dashboard for sports complexes: bookings, recurring slots, clients, payments and field setup.'] },
-  { title: 'agent-usage', cat: 'ai', icon: 'gauge', repos: ['cc-mods'], stack: ['Claude Code', 'Plugin', 'MIT'], links: [['GitHub', GH + 'cc-mods']], shot: '/shots/agent-usage.png',
+  { title: 'agent-usage', cat: 'ai', icon: 'gauge', repos: ['cc-mods'], stack: ['Claude Code', 'Plugin', 'MIT'], links: [['GitHub', GH + 'cc-mods']], shot: { src: '/shots/agent-usage.png', url: 'github.com/AUCB21/cc-mods' },
     desc: ['Plugin de Claude Code con panel por sesión: tokens, cache hit, mezcla de modelos, límites del plan con horario de reset, llenado de contexto, burn rate y predicción de agotamiento. También sigue a los subagentes.',
       'Claude Code plugin with a per-session pane: tokens, cache hit rate, model mix, plan limits with reset times, context fill, burn rate and run-out prediction. Subagents are tracked too.'] },
-  { title: 'EPS Chat App', cat: 'web', icon: 'message', repos: ['chatapp'], stack: ['Next.js', 'TypeScript', 'Supabase'], links: [['Demo', 'https://epschatapp.vercel.app'], ['GitHub', GH + 'chatapp']], shot: '/shots/epschat.png',
+  { title: 'EPS Chat App', cat: 'web', icon: 'message', repos: ['chatapp'], stack: ['Next.js', 'TypeScript', 'Supabase'], links: [['Demo', 'https://epschatapp.vercel.app'], ['GitHub', GH + 'chatapp']], shot: { src: '/shots/epschat.png', url: 'epschatapp.vercel.app' },
     desc: ['Plataforma de mensajería con autenticación, canales y sincronización en vivo.',
       'Messaging platform with authentication, channels and live sync.'] },
-  { title: 'Herramientas OSINT', titleEn: 'OSINT tools', cat: 'osint', icon: 'search', repos: ['crwrl', 'gitpeek', 'gitdorker'], stack: ['Python', 'JavaScript'], links: [['crWRL', GH + 'crWRL'], ['GitPeek', 'https://aucbgitpeek.vercel.app'], ['gitdorker', GH + 'gitdorker']], shot: '/shots/gitpeek.png',
+  { title: 'Herramientas OSINT', titleEn: 'OSINT tools', cat: 'osint', icon: 'search', repos: ['crwrl', 'gitpeek', 'gitdorker'], stack: ['Python', 'JavaScript'], links: [['crWRL', GH + 'crWRL'], ['GitPeek', 'https://aucbgitpeek.vercel.app'], ['gitdorker', GH + 'gitdorker']], shot: { src: '/shots/gitpeek.png', url: 'aucbgitpeek.vercel.app' },
     desc: ['crWRL: crawler parametrizable que exporta a JSON, TXT, PostgreSQL o SQLite. GitPeek: explora perfiles y repositorios de GitHub. gitdorker: búsquedas avanzadas en GitHub con dorks.',
       'crWRL: configurable crawler that exports to JSON, TXT, PostgreSQL or SQLite. GitPeek: explores GitHub profiles and repositories. gitdorker: advanced GitHub searches using dorks.'] },
 ];

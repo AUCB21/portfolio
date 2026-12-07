@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useSyncExternalStore } from 'react';
+import { BrowserWindow } from './BrowserWindow';
 import { Icon } from './Icon';
 import { useLocale } from './LocaleProvider';
 import type { Locale, Project } from '@/lib/data';
@@ -35,13 +36,15 @@ export function ProjectCard({ project, pushed }: { project: Project; pushed: Rec
     <article className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-line bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg">
       <div className="relative h-48 flex-none overflow-hidden border-b border-line bg-mut50">
         {project.shot ? (
-          <Image
-            src={project.shot}
-            alt={`${t.shotOf} ${title}`}
-            fill
-            sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
+          <BrowserWindow url={project.shot.url}>
+            <Image
+              src={project.shot.src}
+              alt={`${t.shotOf} ${title}`}
+              fill
+              sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+          </BrowserWindow>
         ) : (
           <>
             <div aria-hidden="true" className="grid-bg absolute inset-0" />
