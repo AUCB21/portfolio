@@ -1,27 +1,6 @@
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Work } from './components/Work';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { Timeline } from './components/Timeline';
-import { ClientCursorWrapper } from './components/ClientCursorWrapper';
+import { HomeView } from './components/HomeView';
+import { getPushedAt } from '@/lib/github';
 
-export default function Home() {
-  return (
-    <>
-      <ClientCursorWrapper />
-      <Navbar />
-      <main>
-        <Hero />
-        <Timeline />
-        <About />
-        <Work />
-        <Skills />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  );
+export default async function Home() {
+  return <HomeView pushed={await getPushedAt()} />;
 }

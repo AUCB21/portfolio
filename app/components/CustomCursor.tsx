@@ -1,51 +1,60 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
-// Imported with { ssr: false } — window is always available here.
+/** Trailing ring that grows over interactive elements. Only on fine pointers; the native cursor stays. */
 export function CustomCursor() {
-  const isTouch = useState(() => window.matchMedia('(pointer: coarse)').matches)[0];
-  const [isHovering, setIsHovering] = useState(false);
-
-  // Direct motion values — no spring on position so there's zero lag.
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
+  const ring = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isTouch) return;
+    const el = ring.current;
+    if (!el || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let cx = -100, cy = -100, tx = -100, ty = -100, cs = 1, ts = 1;
+    let shown = false;
+    let raf = 0;
 
     const onMove = (e: MouseEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!shown) {
+        cx = tx;
+        cy = ty;
+        shown = true;
+      }
+      const target = e.target instanceof Element ? e.target : null;
+      ts = target?.closest('a,button,input,textarea,select,label') ? 1.6 : 1;
+    };
+    const onLeave = () => {
+      shown = false;
+      el.style.opacity = '0';
+    };
+    const loop = () => {
+      if (shown) {
+        cx += (tx - cx) * 0.2;
+        cy += (ty - cy) * 0.2;
+        cs += (ts - cs) * 0.2;
+        el.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(${cs})`;
+        el.style.opacity = '1';
+      }
+      raf = requestAnimationFrame(loop);
     };
 
-    const onOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      setIsHovering(
-        !!target.closest('a, button, [role="button"], input, textarea, select, label')
-      );
-    };
-
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseover', onOver);
-
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+    raf = requestAnimationFrame(loop);
     return () => {
       window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseover', onOver);
+      document.removeEventListener('mouseleave', onLeave);
+      cancelAnimationFrame(raf);
     };
-  }, [isTouch, x, y]);
-
-  if (isTouch) return null;
+  }, []);
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-difference"
-      style={{ x, y, translateX: '-50%', translateY: '-50%' }}
-      animate={{ scale: isHovering ? 2.8 : 1 }}
-      transition={{ type: 'spring', stiffness: 600, damping: 35 }}
-    >
-      <div className="w-3 h-3 rounded-full bg-white" />
-    </motion.div>
+    <div
+      ref={ring}
+      aria-hidden="true"
+      className="pointer-events-none fixed top-0 left-0 z-100 -mt-3.5 -ml-3.5 size-7 rounded-full border-[1.5px] border-white opacity-0 mix-blend-difference transition-opacity duration-250"
+    />
   );
 }

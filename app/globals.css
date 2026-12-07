@@ -2,52 +2,140 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Design tokens: neutral palette, light + dark */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --fg: #0a0a0a; --card: #ffffff;
+  --pri: #171717; --prifg: #fafafa; --pri90: rgba(23,23,23,0.9); --pri10: rgba(23,23,23,0.08);
+  --mutbg: #f5f5f5; --mut: #737373; --mut50: rgba(245,245,245,0.5); --mut40: rgba(245,245,245,0.4); --mut30: rgba(245,245,245,0.3);
+  --line: #e5e5e5; --ring: #0a0a0a; --glass: rgba(255,255,255,0.6); --grid: rgba(0,0,0,0.03);
+  --danger: #ef4444; --tlring: #fdfdfd;
+  --lgbg: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.08) 100%);
+  --lgborder: rgba(0,0,0,0.07);
+  --lgin: inset 0 1px 0.5px rgba(255,255,255,0.95), inset 0 -1px 0.5px rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.35), inset 0 -8px 16px -10px rgba(0,0,0,0.06);
 }
 
-* {
-  box-sizing: border-box;
+.dark {
+  color-scheme: dark;
+  --bg: #0a0a0a; --fg: #fafafa; --card: #0a0a0a;
+  --pri: #fafafa; --prifg: #171717; --pri90: rgba(250,250,250,0.9); --pri10: rgba(250,250,250,0.1);
+  --mutbg: #262626; --mut: #a3a3a3; --mut50: rgba(38,38,38,0.5); --mut40: rgba(38,38,38,0.4); --mut30: rgba(38,38,38,0.3);
+  --line: #262626; --ring: #d4d4d4; --glass: rgba(10,10,10,0.6); --grid: rgba(255,255,255,0.03);
+  --danger: #f87171; --tlring: #131313;
+  --lgbg: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 60%, rgba(255,255,255,0.03) 100%);
+  --lgborder: rgba(255,255,255,0.18);
+  --lgin: inset 0 1px 0.5px rgba(255,255,255,0.28), inset 0 -1px 0.5px rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.05), inset 0 -8px 16px -10px rgba(0,0,0,0.4);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-card: var(--card);
+  --color-pri: var(--pri);
+  --color-prifg: var(--prifg);
+  --color-pri90: var(--pri90);
+  --color-pri10: var(--pri10);
+  --color-mutbg: var(--mutbg);
+  --color-mut: var(--mut);
+  --color-mut50: var(--mut50);
+  --color-mut40: var(--mut40);
+  --color-mut30: var(--mut30);
+  --color-line: var(--line);
+  --color-ring: var(--ring);
+  --color-glass: var(--glass);
+  --color-danger: var(--danger);
+  --color-tlring: var(--tlring);
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: #6366f1;
-  color: #fff;
+  background: var(--pri);
+  color: var(--prifg);
 }
 
-.dark ::selection {
-  background: #818cf8;
-  color: #1e1b4b;
+input::placeholder,
+textarea::placeholder {
+  color: var(--mut);
 }
 
-@media (pointer: fine) {
-  body {
-    cursor: none;
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md text-sm font-medium transition-colors;
   }
-
-  a, button, [role="button"], input, textarea, select, label {
-    cursor: none;
+  .btn-pri {
+    @apply bg-pri text-prifg hover:bg-pri90;
+  }
+  .btn-out {
+    @apply border border-line bg-bg text-fg hover:bg-mutbg;
+  }
+  .title-grad {
+    background-image: linear-gradient(to right, var(--fg), var(--mut));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-bg {
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .glass {
+    border: 1px solid var(--lgborder);
+    background: var(--lgbg);
+    /* blur is an addition to the supplied design: without it the nav labels are unreadable over page content */
+    -webkit-backdrop-filter: blur(14px) saturate(1.4) brightness(1.03);
+    backdrop-filter: blur(14px) saturate(1.4) brightness(1.03);
+  }
+  .nav-top {
+    box-shadow: var(--lgin), 0 1px 2px rgba(0,0,0,0.04);
+    transition: box-shadow .3s, background-color .3s, border-color .3s;
+  }
+  .nav-top[data-scrolled="true"] {
+    box-shadow: var(--lgin), 0 1px 2px rgba(0,0,0,0.05), 0 12px 32px -12px rgba(0,0,0,0.18);
+  }
+  .nav-dock {
+    box-shadow: var(--lgin), 0 1px 2px rgba(0,0,0,0.05), 0 12px 32px -12px rgba(0,0,0,0.22);
+  }
+  .nav-pop {
+    box-shadow: var(--lgin), 0 -12px 32px -12px rgba(0,0,0,0.25);
   }
 }
 
-@keyframes acb-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
-@keyframes acb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
-@keyframes acb-in    { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+/* Entrance animations: --d sets the stagger delay */
+@keyframes acb-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes acb-zoom {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes acb-page {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise { animation: acb-in .6s ease-out both; animation-delay: var(--d, 0s); }
+.zoom { animation: acb-zoom .8s ease-out both; animation-delay: var(--d, 0s); }
+.page-in { animation: acb-page .45s ease-out both; }
+.card-in { animation: acb-in .45s ease-out both; animation-delay: var(--d, 0s); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;
+    animation-delay: 0s !important;
     transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

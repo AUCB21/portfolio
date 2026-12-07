@@ -1,85 +1,66 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import './globals.css';
-import { Providers } from './components/Providers';
-import { siteConfig, socialLinks } from '@/lib/data';
+import { Inter } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
+import './globals.css';
+import { Providers } from './components/Providers';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { CustomCursor } from './components/CustomCursor';
+import { site } from '@/lib/data';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
+const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
-
-const siteUrl = 'https://acbportfolio.vercel.app';
+const fullTitle = `${site.name}, ${site.title}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: `${siteConfig.name} — ${siteConfig.title.en}`,
-  description: siteConfig.tagline.en,
-  alternates: {
-    canonical: '/',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(site.url),
+  title: { default: fullTitle, template: `%s | ${site.name}` },
+  description: site.description,
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+  verification: { google: 'pT_8Kp2I44n3WEBQC93nuYLMse13b4VxbbddU1JsxFg' },
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.title.en}`,
-    description: siteConfig.tagline.en,
-    url: siteUrl,
-    siteName: siteConfig.name,
-    images: [{ url: '/portfolio_favicon.png', alt: siteConfig.name }],
+    title: fullTitle,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
+    images: [{ url: '/shots/penalista.png', alt: site.name }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — ${siteConfig.title.en}`,
-    description: siteConfig.tagline.en,
-    images: ['/portfolio_favicon.png'],
+    title: fullTitle,
+    description: site.description,
+    images: ['/shots/penalista.png'],
   },
-  icons: {
-    icon: '/portfolio_favicon.png',
-    apple: '/portfolio_favicon.png',
-  },
+  icons: { icon: '/portfolio_favicon.png', apple: '/portfolio_favicon.png' },
 };
 
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: siteConfig.name,
-  jobTitle: siteConfig.title.en,
-  description: siteConfig.tagline.en,
-  email: siteConfig.email,
-  url: siteUrl,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: siteConfig.location,
-  },
-  sameAs: socialLinks.map((link) => link.href),
+  name: site.name,
+  jobTitle: site.title,
+  description: site.description,
+  email: site.email,
+  url: site.url,
+  address: { '@type': 'PostalAddress', addressLocality: site.location },
+  sameAs: [site.github, site.linkedin],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="es"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
-    >
-      <meta name="google-site-verification" content="pT_8Kp2I44n3WEBQC93nuYLMse13b4VxbbddU1JsxFg" />
-      <body className="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased transition-colors duration-300">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <Providers>{children}</Providers>
+    <html lang="es" suppressHydrationWarning className={inter.variable}>
+      <body className="flex min-h-screen flex-col bg-bg font-sans text-base leading-normal text-fg antialiased transition-colors duration-300">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <Providers>
+          <CustomCursor />
+          <Header />
+          <main className="flex-1 pt-6 lg:pt-22">{children}</main>
+          <Footer />
+          <div aria-hidden className="h-[calc(88px+env(safe-area-inset-bottom))] bg-bg lg:hidden" />
+        </Providers>
         <SpeedInsights />
         <Analytics />
       </body>

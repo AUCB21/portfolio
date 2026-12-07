@@ -1,294 +1,151 @@
-// ─── Locale types ─────────────────────────────────────────────────────────────
+import type { IconName } from './icons';
+
 export type Locale = 'es' | 'en';
-export type L = { es: string; en: string };
+/** [es, en] */
+export type Pair = readonly [string, string];
 
-/** Shorthand to create a localized string */
-const l = (es: string, en: string): L => ({ es, en });
+export const site = {
+  name: 'Augusto Contreras Braillard',
+  initials: 'ACB',
+  title: 'Full Stack & AI Engineer',
+  description:
+    'Full Stack & AI Engineer en Buenos Aires. Aplicaciones web, herramientas para agentes de IA y consultoría SAP Business One.',
+  url: 'https://acbportfolio.vercel.app',
+  email: 'aucontrerasb@gmail.com',
+  location: 'Buenos Aires, Argentina',
+  github: 'https://github.com/AUCB21',
+  githubUser: 'AUCB21',
+  linkedin: 'https://www.linkedin.com/in/augusto-contreras-braillard-654092231/',
+  cv: { es: '/CV_ACB_Espa%C3%B1ol.pdf', en: '/CV_ACB_English.pdf' },
+  /** Path under /public (e.g. '/avatar.jpg'). While undefined, About shows an initials tile. */
+  avatar: undefined as string | undefined,
+} as const;
 
-// ─── Site config ──────────────────────────────────────────────────────────────
-export const siteConfig = {
-  name: "Augusto Contreras Braillard",
-  initials: "ACB",
-  title: l(
-    "Desarrollador de Software | Ing. en Sistemas (UTN-FRBA)",
-    "Software Developer | Systems Engineering Student (UTN-FRBA)"
-  ),
-  tagline: l(
-    "Sistemas que escalan. Código que perdura.",
-    "Systems that scale. Code that lasts."
-  ),
-  bio: l(
-    "Desarrollador de Software con más de 2 años de experiencia en entornos técnicos corporativos. Especializado en el desarrollo de aplicaciones Full Stack con Python (Django/DRF) y React.js, profundizando en Next.js. Gran fluidez en la optimización de bases de datos SQL (HANA, PostgreSQL, MySQL) y automatización de procesos. Actualmente enfocado en soluciones seguras e integradas con IA mientras curso Ingeniería en Sistemas en la UTN.",
-    "Software Developer with 2+ years of experience in corporate technical environments. Specialized in Full Stack application development using Python (Django/DRF) and React.js, while expanding expertise in Next.js. Highly proficient in SQL database optimization (HANA, PostgreSQL, MySQL) and business process automation. Currently focused on secure, AI-integrated solutions while pursuing a Systems Engineering degree at UTN-FRBA."
-  ),
-  email: "aucontrerasb@gmail.com",
-  location: "Buenos Aires, Argentina",
-  available: true,
+export const PAGES = [
+  { key: 'home', href: '/', icon: 'home' },
+  { key: 'projects', href: '/projects', icon: 'folder' },
+  { key: 'about', href: '/about', icon: 'user' },
+  { key: 'contact', href: '/contact', icon: 'mail' },
+] as const satisfies readonly { key: string; href: string; icon: IconName }[];
+
+const es = {
+  nav: { home: 'Inicio', projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
+  cv: 'Descargar CV', avail: 'Disponible', themeLabel: 'Cambiar tema', langLabel: 'Cambiar idioma', menuLabel: 'Menú',
+  heroStrong: 'Full Stack & AI Engineer en Buenos Aires.',
+  heroRest: ' Construyo aplicaciones web y herramientas para agentes de IA, y trabajo como consultor técnico SAP Business One. Busco un rol Full Stack o AI Engineer junior, proyectos independientes y consultoría SAP B1.',
+  heroCta1: 'Ver proyectos', heroCta2: 'Contactame',
+  mockAlt: 'Página de inicio de Comunidad Penalista',
+  featTitle: 'Proyectos destacados', featDesc: 'De plataformas web completas a herramientas para agentes de IA.', featAll: 'Ver todos los proyectos',
+  stackTitle: 'Stack', stackDesc: 'Tecnologías que uso en mi trabajo y en mis proyectos.',
+  ctaTitle: '¿Trabajamos juntos?', ctaDesc: 'Estoy disponible para un rol Full Stack o AI Engineer junior, proyectos independientes y consultoría SAP B1.', ctaBtn: 'Contactame',
+  projTitle: 'Proyectos', projDesc: 'Aplicaciones web, herramientas para agentes de IA y utilidades OSINT.',
+  cats: { all: 'Todos', ai: 'IA y agentes', web: 'Aplicaciones web', osint: 'OSINT' },
+  updated: 'Actualizado', private: 'Repo privado', shotOf: 'Captura de',
+  aboutTitle: 'Sobre mí', aboutDesc: 'Desarrollador full stack, consultor SAP Business One y estudiante de Ingeniería en Sistemas.',
+  storyTitle: 'Mi recorrido',
+  story1: 'Hoy trabajo como consultor técnico de SAP Business One en Visual Knowledge, escribiendo SQL sobre SAP HANA. Antes estuve en Madero Harbour como soporte IT, SysAdmin junior y desarrollador.',
+  story2: 'En paralelo construyo aplicaciones web full stack y herramientas para agentes de IA, desde plataformas con Next.js y Supabase hasta un harness para modelos open source pequeños. Estudio Ingeniería en Sistemas de Información en la UTN-FRBA.',
+  expTitle: 'Experiencia', expDesc: 'Trabajo y formación.',
+  contactTitle: 'Contacto', contactDesc: '¿Tenés una propuesta o una consulta? Escribime y te respondo por mail.',
+  talkTitle: 'Hablemos', talkDesc: 'Podés usar el formulario o cualquiera de estos canales.',
+  copy: 'Copiar', copied: 'Copiado', sendMail: 'Enviar mail', viewProfile: 'Ver perfil', viewRepos: 'Ver repositorios', location: 'Ubicación',
+  formTitle: 'Enviame un mensaje', formDesc: 'Completá el formulario y te respondo por mail.',
+  formHint: 'Se abrirá tu cliente de correo con el mensaje listo para enviar.',
+  fName: 'Nombre', fEmail: 'Email', fCompany: 'Empresa (opcional)', fMessage: 'Mensaje',
+  phName: 'Tu nombre', phEmail: 'tu@email.com', phCompany: 'Nombre de la empresa', phMessage: 'Contame sobre el rol o el proyecto',
+  submit: 'Enviar mensaje', mailSubject: 'Contacto desde el portfolio', mailCompany: 'Empresa',
+  eName: 'Ingresá al menos 2 caracteres.', eEmail: 'Ingresá un email válido.', eMessage: 'Escribí al menos 10 caracteres.',
+  fNav: 'Navegación', fCv: 'Currículum', fConnect: 'Conectar', cvEs: 'CV en español', cvEn: 'CV in English', tagline: 'Full Stack & AI Engineer.',
 };
 
-// ─── Navigation ───────────────────────────────────────────────────────────────
-export const navItems = [
-  { label: l("Trayectoria", "Track Record"), href: "#timeline" },
-  { label: l("Sobre mí", "About"), href: "#about" },
-  { label: l("Trabajo", "Work"), href: "#work" },
-  { label: l("Habilidades", "Skills"), href: "#skills" },
-  { label: l("Contacto", "Contact"), href: "#contact" },
-];
+const en: typeof es = {
+  nav: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact' },
+  cv: 'Download CV', avail: 'Available', themeLabel: 'Toggle theme', langLabel: 'Change language', menuLabel: 'Menu',
+  heroStrong: 'Full Stack & AI Engineer in Buenos Aires.',
+  heroRest: ' I build web apps and tools for AI agents, and work as an SAP Business One technical consultant. Open to junior Full Stack or AI Engineer roles, freelance projects and SAP B1 consulting.',
+  heroCta1: 'View projects', heroCta2: 'Get in touch',
+  mockAlt: 'Comunidad Penalista home page',
+  featTitle: 'Featured projects', featDesc: 'From full web platforms to tooling for AI agents.', featAll: 'View all projects',
+  stackTitle: 'Stack', stackDesc: 'Technologies I use at work and in my projects.',
+  ctaTitle: "Let's work together", ctaDesc: "I'm available for junior Full Stack or AI Engineer roles, freelance projects and SAP B1 consulting.", ctaBtn: 'Get in touch',
+  projTitle: 'Projects', projDesc: 'Web apps, tooling for AI agents and OSINT utilities.',
+  cats: { all: 'All', ai: 'AI and agents', web: 'Web apps', osint: 'OSINT' },
+  updated: 'Updated', private: 'Private repo', shotOf: 'Screenshot of',
+  aboutTitle: 'About me', aboutDesc: 'Full stack developer, SAP Business One consultant and Information Systems Engineering student.',
+  storyTitle: 'My path',
+  story1: 'I currently work as an SAP Business One technical consultant at Visual Knowledge, writing SQL on SAP HANA. Before that I was at Madero Harbour doing IT support, junior sysadmin work and development.',
+  story2: 'On the side I build full stack web apps and tools for AI agents, from Next.js and Supabase platforms to a harness for small open source models. I study Information Systems Engineering at UTN-FRBA.',
+  expTitle: 'Experience', expDesc: 'Work and education.',
+  contactTitle: 'Contact', contactDesc: "Have an offer or a question? Write to me and I'll reply by email.",
+  talkTitle: "Let's talk", talkDesc: 'Use the form or any of these channels.',
+  copy: 'Copy', copied: 'Copied', sendMail: 'Send email', viewProfile: 'View profile', viewRepos: 'View repositories', location: 'Location',
+  formTitle: 'Send me a message', formDesc: "Fill in the form and I'll reply by email.",
+  formHint: 'Your email client will open with the message ready to send.',
+  fName: 'Name', fEmail: 'Email', fCompany: 'Company (optional)', fMessage: 'Message',
+  phName: 'Your name', phEmail: 'you@email.com', phCompany: 'Company name', phMessage: 'Tell me about the role or project',
+  submit: 'Send message', mailSubject: 'Contact from portfolio', mailCompany: 'Company',
+  eName: 'Enter at least 2 characters.', eEmail: 'Enter a valid email.', eMessage: 'Write at least 10 characters.',
+  fNav: 'Navigation', fCv: 'Résumé', fConnect: 'Connect', cvEs: 'CV en español', cvEn: 'CV in English', tagline: 'Full Stack & AI Engineer.',
+};
 
-export const socialLinks = [
-  { label: "GitHub", href: "https://github.com/aucb21" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/augusto-contreras-braillard-654092231/",
-  },
-];
+export const T = { es, en };
+export type Dict = typeof es;
 
-// ─── Projects ─────────────────────────────────────────────────────────────────
+export type Category = 'ai' | 'web' | 'osint';
+export const CATEGORIES = ['all', 'ai', 'web', 'osint'] as const;
+
 export type Project = {
   title: string;
-  description: L;
-  tags: string[];
-  href?: string;
-  github?: string;
+  titleEn?: string;
+  cat: Category;
+  icon: IconName;
+  private?: boolean;
+  /** GitHub repo names (lowercase) whose latest push drives the "updated" line */
+  repos: readonly string[];
+  stack: readonly string[];
+  links: readonly (readonly [label: string, href: string])[];
+  /** Path under /public */
+  shot?: string;
+  desc: Pair;
 };
 
-export const projects: Project[] = [
-  {
-    title: "Gastos",
-    description: l(
-      "Herramienta financiera con lógica de filtrado avanzada mediante Django Q Objects y visualización de datos SQL para gestión de gastos individuales y grupales, medios de pago y administración de grupos.",
-      "Financial tool featuring advanced filtering logic via Django Q Objects and SQL-based data visualization for individual and group expense management, including payment methods and group administration."
-    ),
-    tags: ["Next.js", "Django", "DRF", "PostgreSQL", "Tailwind CSS"],
-    href: "https://gastos-jade.vercel.app/",
-    github: "https://github.com/aucb21/Gastos",
-  },
-  {
-    title: "EPS Chat App",
-    description: l(
-      "Plataforma de mensajería en tiempo real con arquitectura escalable y baja latencia. Incluye autenticación, canales y sincronización en tiempo real.",
-      "Real-time messaging platform with scalable architecture and low-latency message delivery. Features authentication, channels, and live sync."
-    ),
-    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    href: "https://epschatapp.vercel.app",
-    github: "https://github.com/aucb21/chatapp",
-  },
-  {
-    title: "Tooner",
-    description: l(
-      "Herramienta Text-to-TOON que convierte entradas en clases TOON para reducir el costo de prompts en APIs de LLMs.",
-      "Text-to-TOON tool that converts inputs into TOON classes to reduce API/LLM prompt costs."
-    ),
-    tags: ["JavaScript", "AI", "LLM"],
-    github: "https://github.com/aucb21/Tooner",
-  },
-  {
-    title: "crWRL",
-    description: l(
-      "Bot crawler con exportación automática a JSON, TXT y base de datos, completamente parametrizable.",
-      "Crawler bot with automatic export to JSON, TXT and database, fully parametrized."
-    ),
-    tags: ["Python", "Web Scraping"],
-    github: "https://github.com/aucb21/crWRL",
-  },
-  {
-    title: "GitPeek",
-    description: l(
-      "Herramienta para explorar y visualizar perfiles de GitHub y sus repositorios.",
-      "Tool to explore and visualize GitHub profiles and repository data."
-    ),
-    tags: ["JavaScript"],
-    href: "https://git-peek-umber.vercel.app",
-    github: "https://github.com/aucb21/GitPeek",
-  },
-  {
-    title: "gitdorker",
-    description: l(
-      "Herramienta OSINT para búsquedas avanzadas en GitHub usando dorks.",
-      "OSINT tool for advanced GitHub searches using dorks."
-    ),
-    tags: ["Python", "OSINT"],
-    github: "https://github.com/aucb21/gitdorker",
-  },
+const GH = site.github + '/';
+
+export const projects: readonly Project[] = [
+  { title: 'Comunidad Penalista', cat: 'web', icon: 'scale', private: true, repos: [], stack: ['Next.js 16', 'Supabase', 'Playwright'], links: [['Demo', 'https://comunidad-penalista.vercel.app']], shot: '/shots/penalista.png',
+    desc: ['Centro de encuentro para estudiantes de derecho penal en Argentina: material de estudio y de práctica, jurisprudencia, gestión de usuarios y una mini red social. Incluye visor de PDF y QA automatizado con Playwright.',
+      'A meeting point for criminal law students in Argentina: study and practice material, case law, user management and a small social network. Includes a PDF viewer and automated QA with Playwright.'] },
+  { title: 'Rienda', cat: 'ai', icon: 'bot', repos: ['rienda'], stack: ['Python', 'llama.cpp', 'SearXNG'], links: [['GitHub', GH + 'Rienda']],
+    desc: ['Harness completo para agentes de código e investigación. Combina un feedback loop que verifica y corrige cada paso, herramientas propias para modelos open source pequeños y soporte para proveedores externos. Corre con llama.cpp, un servidor en la LAN o APIs como Gemini.',
+      'A complete harness for coding and research agents. It combines a feedback loop that checks and corrects every step, custom tooling built for small open source models and support for external providers. Runs on llama.cpp, a LAN server or APIs such as Gemini.'] },
+  { title: 'CC-Tracker', cat: 'ai', icon: 'chart', repos: ['cc-tracker'], stack: ['Next.js 16', 'Supabase', 'TypeScript'], links: [['GitHub', GH + 'CC-Tracker']], shot: '/shots/cctracker-overview.png',
+    desc: ['Middleware local para Claude Code. Registra sesiones, planes, tareas, prompts, uso de herramientas y costo, con un dashboard de analítica completo.',
+      'Local middleware for Claude Code. Tracks sessions, plans, tasks, prompts, tool usage and cost, with a full analytics dashboard.'] },
+  { title: 'tu-canchitapp', cat: 'web', icon: 'calendar', repos: ['tu-canchitapp'], stack: ['Next.js 16', 'Drizzle', 'Supabase'], links: [['Demo', 'https://tu-canchitapp.vercel.app'], ['GitHub', GH + 'tu-canchitapp']], shot: '/shots/canchitapp.png',
+    desc: ['Panel de administración para complejos deportivos: reservas, turnos fijos, clientes, pagos y configuración de canchas.',
+      'Admin dashboard for sports complexes: bookings, recurring slots, clients, payments and field setup.'] },
+  { title: 'agent-usage', cat: 'ai', icon: 'gauge', repos: ['cc-mods'], stack: ['Claude Code', 'Plugin', 'MIT'], links: [['GitHub', GH + 'cc-mods']], shot: '/shots/agent-usage.png',
+    desc: ['Plugin de Claude Code con panel por sesión: tokens, cache hit, mezcla de modelos, límites del plan con horario de reset, llenado de contexto, burn rate y predicción de agotamiento. También sigue a los subagentes.',
+      'Claude Code plugin with a per-session pane: tokens, cache hit rate, model mix, plan limits with reset times, context fill, burn rate and run-out prediction. Subagents are tracked too.'] },
+  { title: 'EPS Chat App', cat: 'web', icon: 'message', repos: ['chatapp'], stack: ['Next.js', 'TypeScript', 'Supabase'], links: [['Demo', 'https://epschatapp.vercel.app'], ['GitHub', GH + 'chatapp']], shot: '/shots/epschat.png',
+    desc: ['Plataforma de mensajería con autenticación, canales y sincronización en vivo.',
+      'Messaging platform with authentication, channels and live sync.'] },
+  { title: 'Herramientas OSINT', titleEn: 'OSINT tools', cat: 'osint', icon: 'search', repos: ['crwrl', 'gitpeek', 'gitdorker'], stack: ['Python', 'JavaScript'], links: [['crWRL', GH + 'crWRL'], ['GitPeek', 'https://aucbgitpeek.vercel.app'], ['gitdorker', GH + 'gitdorker']], shot: '/shots/gitpeek.png',
+    desc: ['crWRL: crawler parametrizable que exporta a JSON, TXT, PostgreSQL o SQLite. GitPeek: explora perfiles y repositorios de GitHub. gitdorker: búsquedas avanzadas en GitHub con dorks.',
+      'crWRL: configurable crawler that exports to JSON, TXT, PostgreSQL or SQLite. GitPeek: explores GitHub profiles and repositories. gitdorker: advanced GitHub searches using dorks.'] },
 ];
 
-// ─── Timeline ─────────────────────────────────────────────────────────────────
-export type TimelineEntry = {
-  type: 'work' | 'education' | 'course';
-  title: string;
-  subtitle: string;
-  period: L;
-  description?: L;
-  bullets?: L[];
-  tags?: string[];
-  href?: string;
-  github?: string;
-};
+export const experience = [
+  { icon: 'briefcase', period: ['Desde 2024', 'Since 2024'], role: ['Consultor Técnico SAP Business One', 'SAP Business One Technical Consultant'], org: 'Visual Knowledge S.A.' },
+  { icon: 'briefcase', period: ['2023 a 2024', '2023 to 2024'], role: ['IT Support, SysAdmin Jr y Developer', 'IT Support, Jr SysAdmin and Developer'], org: 'Madero Harbour S.A.' },
+  { icon: 'grad', period: ['Desde 2022', 'Since 2022'], role: ['Ingeniería en Sistemas de Información', 'Information Systems Engineering'], org: 'UTN-FRBA' },
+] as const satisfies readonly { icon: IconName; period: Pair; role: Pair; org: string }[];
 
-export const timeline: TimelineEntry[] = [
-  // 1 — Current job (most relevant, most recent)
-  {
-    type: 'work',
-    title: "Consultor Técnico — SAP Business One",
-    subtitle: "Visual Knowledge S.A.",
-    period: l("Jul 2024 – Actualidad", "Jul 2024 – Present"),
-    description: l(
-      "Participo activamente en la implementación, mantenimiento y optimización de instalaciones SAP y desarrollos a medida.",
-      "Actively participate in the implementation, maintenance, and optimization of SAP installations and custom developments."
-    ),
-    bullets: [
-      l("Optimización de lógica backend con SQL Queries, Stored Procedures y Vistas en SAP HANA.", "Optimized backend logic through SQL queries, Stored Procedures, and Views in SAP HANA."),
-      l("Desarrollo de KPIs y reportes estadísticos en SQL para toma de decisiones estratégicas.", "Developed SQL-based KPIs and statistical reports for strategic business decision-making."),
-      l("Migraciones de datos masivas y actualizaciones con herramientas SQL y Excel.", "Executed large-scale data migrations and mass updates using SQL tools and Excel."),
-      l("Garantía de calidad en la fase de testing del SDLC para desarrollos propios.", "Ensured quality during the SDLC testing phase for in-house software developments."),
-    ],
-    tags: ["SAP HANA", "SQL", "Stored Procedures", "SAP Business One"],
-  },
-
-  // 2 — Previous job
-  {
-    type: 'work',
-    title: "Soporte IT & SysAdmin JR / Developer",
-    subtitle: "Madero Harbour S.A.",
-    period: l("Mar 2023 – Ago 2024", "Mar 2023 – Aug 2024"),
-    description: l(
-      "Responsable del mantenimiento completo del predio y oficinas, soporte a usuarios y desarrollos especializados.",
-      "Responsible for full maintenance of the company's premises, user support, and specialized software developments."
-    ),
-    bullets: [
-      l("Desarrollo de Gestor Web de Inventario IT con Django (DRF) y React.js.", "Developed an IT Inventory Web Manager using Django (DRF) and React.js."),
-      l("Administración de entornos Windows Server, Domain Controllers e infraestructura de red (VLANs, Routers, Switches).", "Administered Windows Server environments, Domain Controllers, and network infrastructure (VLANs, Routers, Switches)."),
-      l("Soporte técnico integral y mantenimiento de equipos IoT y sistemas de archivos.", "Provided comprehensive technical support and maintained IoT equipment and file systems."),
-    ],
-    tags: ["Django", "React.js", "Windows Server", "VLANs", "IoT"],
-  },
-
-  // 3 — Flagship education (ongoing, most prestigious)
-  {
-    type: 'education',
-    title: "Ingeniería en Sistemas de Información",
-    subtitle: "UTN-FRBA",
-    period: l("2022 – En curso (2° año)", "2022 – Ongoing (2nd year)"),
-    tags: ["Algoritmos", "Redes", "SO", "Matemática"],
-  },
-
-  // 4 — Most recent course, extends the stack
-  {
-    type: 'course',
-    title: "Full Stack Developer (Node.js & MySQL)",
-    subtitle: "Codo a Codo 4.0",
-    period: l("2024", "2024"),
-    tags: ["Node.js", "MySQL", "JavaScript"],
-  },
-
-  // 5 — Ongoing, data engineering expands profile
-  {
-    type: 'course',
-    title: "Data Engineering",
-    subtitle: "UTN E-Learning",
-    period: l("En curso", "Ongoing"),
-    tags: ["Python", "Jupyter", "ETL"],
-  },
-
-  // 6 — Foundational course
-  {
-    type: 'course',
-    title: "Full Stack Developer (Django & SQLite)",
-    subtitle: "ITBA Innovación",
-    period: l("2022", "2022"),
-    description: l(
-      "Primera formación formal en desarrollo web. HTML, CSS, JavaScript, Django y control de versiones con Git.",
-      "First formal web-dev training. Covered HTML, CSS, JavaScript, Django, and version control with Git."
-    ),
-    tags: ["Django", "SQLite", "JavaScript", "HTML", "CSS", "Git"],
-  },
-];
-
-// ─── Skills ───────────────────────────────────────────────────────────────────
-export type SkillCategory = {
-  label: L;
-  items: string[];
-};
-
-export const skillCategories: SkillCategory[] = [
-  {
-    label: l("Lenguajes", "Languages"),
-    items: ["TypeScript", "JavaScript", "Python", "SQL"],
-  },
-  {
-    label: l("Frontend", "Frontend"),
-    items: ["React.js", "Next.js", "Tailwind CSS", "HTML", "CSS"],
-  },
-  {
-    label: l("Backend", "Backend"),
-    items: ["Django", "DRF", "Node.js", "REST APIs"],
-  },
-  {
-    label: l("Bases de datos", "Databases"),
-    items: ["SAP HANA", "PostgreSQL", "MySQL", "Supabase", "SQLite"],
-  },
-  {
-    label: l("Herramientas", "Tools"),
-    items: ["Docker", "Git", "Linux (Debian/Kali)", "Vercel", "Render", "Ollama", "Claude Code"],
-  },
-  {
-    label: l("Infraestructura", "Infrastructure"),
-    items: ["Windows Server", "VLANs / Routing", "IoT", "Domain Controllers"],
-  },
-];
-
-// ─── UI labels ────────────────────────────────────────────────────────────────
-export const ui = {
-  available: l("Disponible para trabajar", "Available for work"),
-  viewWork: l("Ver trabajo", "View Work"),
-  getInTouch: l("Contacto", "Get in Touch"),
-  scroll: l("Desplazar", "Scroll"),
-  live: l("En vivo", "Live"),
-  work: {
-    badge: l("03 / Trabajo", "03 / Work"),
-    heading: l("Soluciones Desarrolladas", "Engineered Solutions"),
-    description: l(
-      "Algunas cosas que construí — desde apps full-stack hasta herramientas personales.",
-      "A few things I've built — ranging from full-stack apps to personal tools."
-    ),
-  },
-  about: {
-    badge: l("02 / Sobre mí", "02 / About"),
-    heading: l("¿Quién soy?", "Who am I?"),
-  },
-  timeline: {
-    badge: l("01 / Trayectoria", "01 / Timeline"),
-    heading: l("Experiencia", "Track Record"),
-    description: l(
-      "Experiencia laboral, educación y cursos.",
-      "Work experience, education, and courses."
-    ),
-    types: {
-      work: l("Trabajo", "Work"),
-      education: l("Educación", "Education"),
-      course: l("Curso", "Course"),
-    },
-    filter: l("Filtrar", "Filter"),
-  },
-  skills: {
-    badge: l("04 / Habilidades", "04 / Skills"),
-    heading: l("Stack Técnico", "Technical Stack"),
-  },
-  contact: {
-    badge: l("05 / Contacto", "05 / Contact"),
-    heading: l("Conecta conmigo", "Get in Touch"),
-    description: l(
-      "Disponible para roles, consultas técnicas o colaboraciones estratégicas.",
-      "Available for roles, technical inquiries, or strategic collaborations."
-    ),
-  },
-  cv: {
-    download: l("Descargar CV", "Download CV"),
-    label: l("CV_ACB_Español.pdf", "CV_ACB_English.pdf"),
-    path: l("/CV_ACB_Español.pdf", "/CV_ACB_English.pdf"),
-  },
-  footer: {
-    builtWith: l("Construido con Next.js + Tailwind CSS", "Built with Next.js + Tailwind CSS"),
-    top: l("Inicio ↑", "Top ↑"),
-  },
-};
+export const skills = [
+  { label: ['Lenguajes', 'Languages'], items: ['TypeScript', 'Python', 'SQL'], icon: 'code' },
+  { label: ['Frontend', 'Frontend'], items: ['React', 'Next.js', 'Tailwind CSS'], icon: 'monitor' },
+  { label: ['Backend', 'Backend'], items: ['Django REST', 'Node.js', 'Supabase'], icon: 'server' },
+  { label: ['Datos', 'Data'], items: ['SAP HANA', 'PostgreSQL', 'MySQL'], icon: 'database' },
+  { label: ['IA', 'AI'], items: ['llama.cpp', 'Ollama', 'Claude Code'], icon: 'cpu' },
+  { label: ['DevOps', 'DevOps'], items: ['Docker', 'Git', 'Linux', 'Vercel'], icon: 'branch' },
+] as const satisfies readonly { label: Pair; items: readonly string[]; icon: IconName }[];
